@@ -31,7 +31,16 @@ export default function Header() {
       </div>
       <nav aria-label="Main" className={`sticky top-0 z-50 -mb-[85px] h-[85px] transition-colors duration-300 ${scrolled && !open ? "bg-background/95 shadow-sm backdrop-blur" : ""}`}>
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 lg:px-8">
-          <a href="#home" className={`relative z-10 font-display text-xl font-extrabold tracking-wide ${open ? "text-background" : ""}`}>CAFÉ CULTURE</a>
+          <a href="#home" className={`relative z-10 flex items-center gap-2.5 font-display text-xl font-extrabold tracking-wide ${open ? "text-background" : ""}`}>
+            <img
+              src="/images/hot-cappuccino-logo.jpg"
+              alt=""
+              width={56}
+              height={56}
+              className="size-12 rounded-full object-cover sm:size-14"
+            />
+            <span>CAFÉ CULTURE</span>
+          </a>
           <ul className="hidden gap-9 lg:flex">
             {LINKS.map(([id, t]) => (
               <li key={id}>
