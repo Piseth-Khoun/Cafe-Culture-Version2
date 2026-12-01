@@ -1,5 +1,6 @@
 import { Facebook, Instagram, MapPin } from "lucide-react";
 import { CAFE, HOURS, mail, mapsDir } from "../lib/data";
+import { Split } from "./ui";
 
 const NAV = [["#home", "Home"], ["#menu", "Menu"], ["#story", "Our Story"], ["#gallery", "Gallery"], ["#contact", "Contact"]];
 const SOCIAL = [[Instagram, "Instagram", CAFE.instagram], [Facebook, "Facebook", CAFE.facebook], [MapPin, "Find us on Google Maps", mapsDir]] as const;
@@ -8,7 +9,9 @@ export default function Footer() {
   return (
     <footer className="bg-foreground px-5 pb-8 pt-20 text-background lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <p aria-hidden className="whitespace-nowrap font-display text-[clamp(34px,9.5vw,150px)] font-extrabold leading-none">CAFÉ CULTURE</p>
+        <h2 className="whitespace-nowrap font-display text-[clamp(34px,9.5vw,150px)] font-extrabold leading-none">
+          <Split text="CAFÉ CULTURE" by="char" delay={0.15} />
+        </h2>
         <div className="mt-14 grid gap-10 md:grid-cols-4">
           <p className="max-w-xs text-[15px] text-background/80">An independent specialty coffee shop for slowing down, catching up, and enjoying the little things.</p>
           <nav aria-label="Footer"><ul className="space-y-2">{NAV.map(([h, t]) => <li key={h}><a href={h} className="hover:text-accent">{t}</a></li>)}</ul></nav>
