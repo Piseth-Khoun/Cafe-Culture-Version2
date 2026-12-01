@@ -56,7 +56,7 @@ export function Btn({ href, children, variant = "solid", className = "" }:
   const ext = href.startsWith("http");
   return (
     <a href={href} {...(ext && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`label inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-bold transition-colors duration-300 ${v} ${className}`}>
+      className={`label inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3.5 font-bold transition-colors duration-300 ${v} ${className}`}>
       {children}
     </a>
   );

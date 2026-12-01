@@ -21,6 +21,12 @@ export default function Header() {
     return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
   }, []);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <>
@@ -30,14 +36,14 @@ export default function Header() {
         </div>
       </div>
       <nav aria-label="Main" className={`sticky top-0 z-50 -mb-[85px] h-[85px] transition-colors duration-300 ${scrolled && !open ? "bg-background/95 shadow-sm backdrop-blur" : ""}`}>
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 lg:px-8">
-          <a href="#home" className={`relative z-10 flex items-center gap-2.5 font-display text-xl font-extrabold tracking-wide ${open ? "text-background" : ""}`}>
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-5 lg:px-8">
+          <a href="#home" onClick={() => setOpen(false)} className={`relative z-10 flex items-center gap-2 font-display text-[15px] font-extrabold tracking-wide sm:gap-2.5 sm:text-xl ${open ? "text-background" : ""}`}>
             <img
               src="/images/hot-cappuccino-logo.jpg"
               alt=""
               width={56}
               height={56}
-              className="size-12 rounded-full object-cover sm:size-14"
+              className="size-11 rounded-full object-cover sm:size-14"
             />
             <span>CAFÉ CULTURE</span>
           </a>
@@ -64,10 +70,10 @@ export default function Header() {
         <AnimatePresence>
           {open && (
             <motion.div key="menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-0 flex flex-col justify-center gap-4 bg-foreground px-8 text-background lg:hidden">
+              className="fixed inset-0 z-0 flex flex-col justify-center gap-3 overflow-y-auto bg-foreground px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(96px,env(safe-area-inset-top))] text-background sm:px-8 lg:hidden">
               {LINKS.map(([id, t], i) => (
                 <motion.a key={id} href={`#${id}`} onClick={() => setOpen(false)} initial={{ y: 30, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 + i * 0.07 }} className="font-display text-5xl font-bold">{t}</motion.a>
+                  animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 + i * 0.07 }} className="min-h-12 font-display text-[40px] font-bold leading-tight sm:text-5xl">{t}</motion.a>
               ))}
               <Btn href={mapsDir} variant="light" className="mt-6">Find Us</Btn>
             </motion.div>

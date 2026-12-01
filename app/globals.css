@@ -1,9 +1,12 @@
 @import "tailwindcss";
 :root{--background:hsl(38,40%,94%);--foreground:hsl(25,35%,13%);--primary:hsl(23,65%,42%);--secondary:hsl(90,18%,35%);--accent:hsl(35,90%,65%);--muted:hsl(35,25%,85%);--card:hsl(38,35%,89%);--border:hsl(25,25%,25%)}
 @theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-primary:var(--primary);--color-secondary:var(--secondary);--color-accent:var(--accent);--color-muted:var(--muted);--color-card:var(--card);--color-border:var(--border);--font-sans:var(--font-dm);--font-display:var(--font-playfair);--font-mono:var(--font-space)}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
 section[id]{scroll-margin-top:85px}
-body{background:var(--background);color:var(--foreground);line-height:1.7}
+body{background:var(--background);color:var(--foreground);line-height:1.7;overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg,video,canvas{max-width:100%}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:100;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .h1,.h2{font-family:var(--font-playfair)}
@@ -21,3 +24,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z
 .hero-ambient::before{top:2%;right:5%;background:radial-gradient(circle,hsl(35 90% 65%/.65),transparent 68%);animation:hero-drift 16s ease-in-out infinite}
 .hero-ambient::after{bottom:-28%;left:10%;background:radial-gradient(circle,hsl(23 65% 42%/.35),transparent 68%);animation:hero-drift-reverse 20s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+
+@media (max-width:639px){
+  .h1{font-size:clamp(44px,14vw,56px);line-height:.94;letter-spacing:-.025em}
+  .h2{font-size:clamp(38px,12vw,52px);line-height:.98}
+  section[id]{scroll-margin-top:72px}
+  .ink{text-shadow:1px 1px 0 hsl(35 90% 65%/.75),3px 3px 0 hsl(23 65% 42%/.25)}
+}

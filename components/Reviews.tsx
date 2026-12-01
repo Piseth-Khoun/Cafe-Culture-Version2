@@ -23,7 +23,7 @@ export default function Reviews() {
         </div>
         <ul ref={ref} className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none]">
           {REVIEWS.map((r) => (
-            <li key={r.name} className="w-[85%] shrink-0 snap-start rounded-3xl border border-border/25 bg-card p-8 md:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+            <li key={r.name} className="w-[88%] shrink-0 snap-start rounded-3xl border border-border/25 bg-card p-6 sm:p-8 md:w-[46%] lg:w-[calc((100%-3rem)/3)]">
               <span aria-hidden className="block font-display text-8xl leading-[0.8] text-primary">“</span>
               <div className="mt-4 flex gap-1 text-accent" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, i) => <StarIcon key={i} className="size-5 fill-current" />)}

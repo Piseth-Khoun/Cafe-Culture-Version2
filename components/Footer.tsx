@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="bg-foreground px-5 pb-8 pt-20 text-background lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <h2 className="whitespace-nowrap font-display text-[clamp(34px,9.5vw,150px)] font-extrabold leading-none">
+        <h2 className="font-display text-[clamp(30px,8.8vw,150px)] font-extrabold leading-none tracking-tight sm:whitespace-nowrap">
           <Split text="CAFÉ CULTURE" by="char" delay={0.15} />
         </h2>
         <div className="mt-14 grid gap-10 md:grid-cols-4">

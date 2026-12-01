@@ -7,7 +7,7 @@ import { CAFE } from "../lib/data";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative isolate flex min-h-[min(820px,100svh)] items-center overflow-hidden px-5 pb-16 pt-[140px] text-background lg:px-8 lg:pt-[160px]">
+    <section id="home" className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-5 pb-12 pt-[128px] text-background sm:pb-16 sm:pt-[140px] lg:min-h-[min(820px,100svh)] lg:px-8 lg:pt-[160px]">
       <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.5, ease: "easeOut" }} className="absolute inset-0 -z-20">
         <Image src="/images/cafe-culture-background.png" alt="" fill priority sizes="100vw" className="object-cover object-center" />
       </motion.div>

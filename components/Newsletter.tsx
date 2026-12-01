@@ -23,7 +23,7 @@ export default function Newsletter() {
         <form onSubmit={submit} noValidate className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row">
           <label htmlFor="email" className="sr-only">Email address</label>
           <input id="email" name="email" type="email" required placeholder="your@email.com" aria-describedby="nl-note"
-            className="min-w-0 flex-1 rounded-full border border-background/50 bg-background px-6 py-4 text-foreground placeholder:text-foreground/50" />
+            className="min-h-12 min-w-0 flex-1 rounded-full border border-background/50 bg-background px-6 py-3 text-base text-foreground placeholder:text-foreground/50" />
           <button type="submit" className="label rounded-full bg-foreground px-7 py-4 font-bold text-background transition-colors hover:bg-secondary">Subscribe</button>
         </form>
         <p role="status" className={`mt-4 min-h-6 font-medium ${msg && !msg.ok ? "text-accent" : ""}`}>{msg?.text}</p>

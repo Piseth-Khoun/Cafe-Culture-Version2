@@ -35,7 +35,7 @@ export default function Story() {
             <p className="label text-primary">Our Story</p>
             <span className="h-px w-24 bg-primary/35" />
           </div>
-          <h2 className="h2 mb-7 max-w-[620px] text-[clamp(46px,5.4vw,72px)] leading-[0.96] tracking-[-0.035em] text-primary">
+          <h2 className="h2 mb-7 max-w-[620px] text-[38px] leading-[0.96] tracking-[-0.035em] text-primary sm:text-[clamp(46px,5.4vw,72px)]">
             <span className="block"><Split text="A little coffee." /></span>
             <span className="block"><Split text="A lot of love." /></span>
           </h2>

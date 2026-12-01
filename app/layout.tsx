@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Playfair_Display, Space_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -9,6 +9,11 @@ const sm = Space_Mono({ subsets: ["latin"], variable: "--font-space", weight: ["
 export const metadata: Metadata = {
   title: "Café Culture — Specialty coffee in Phnom Penh",
   description: "Thoughtfully crafted coffee, fresh pastries and a welcoming place to slow down.",
+};
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f1eadf",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
