@@ -1,0 +1,18 @@
+@import "tailwindcss";
+:root{--background:hsl(38,40%,94%);--foreground:hsl(25,35%,13%);--primary:hsl(23,65%,42%);--secondary:hsl(90,18%,35%);--accent:hsl(35,90%,65%);--muted:hsl(35,25%,85%);--card:hsl(38,35%,89%);--border:hsl(25,25%,25%)}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-primary:var(--primary);--color-secondary:var(--secondary);--color-accent:var(--accent);--color-muted:var(--muted);--color-card:var(--card);--color-border:var(--border);--font-sans:var(--font-dm);--font-display:var(--font-playfair);--font-mono:var(--font-space)}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:85px}
+body{background:var(--background);color:var(--foreground);line-height:1.7}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:100;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.h1,.h2{font-family:var(--font-playfair)}
+.h1{text-transform:uppercase;font-weight:800;font-size:clamp(64px,11vw,160px);line-height:.9}
+.h2{font-weight:700;font-size:clamp(42px,7vw,90px);line-height:1}
+.label{font-family:var(--font-space);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.ink{text-shadow:2px 2px 0 hsl(35 90% 65%/.75),5px 5px 0 hsl(23 65% 42%/.3)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{animation:marquee 30s linear infinite}
+.spin{animation:spin 18s linear infinite}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
