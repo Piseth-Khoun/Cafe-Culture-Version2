@@ -26,9 +26,9 @@ export default function Menu() {
             {items.map((m, i) => (
               <motion.li layout key={m.name} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ scale: 1.02 }} transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="rounded-3xl border border-border/20 bg-background p-4">
+                className="flex h-full flex-col rounded-3xl border border-border/20 bg-background p-4">
                 <Photo src={img(m.img)} alt={`${m.name}: ${m.desc}`} className="aspect-[4/3] rounded-2xl" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 90vw" />
-                <div className="flex items-start justify-between gap-4 px-2 pt-5">
+                <div className="flex flex-1 items-start justify-between gap-4 px-2 pt-5">
                   <div>
                     <p className="label text-secondary">{m.cat}</p>
                     <h3 className="mt-1 text-xl font-bold">{m.name}</h3>

@@ -12,19 +12,42 @@ export const wa = (t: string) => `https://wa.me/${CAFE.whatsapp}?text=${encodeUR
 export const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CAFE.address)}`;
 export const mail = `mailto:${CAFE.email}`;
 
-/* Photos live in /public/images/<name>.jpg. Needed (19):
-   hero interior cup brew visit latte-art machine seating croissants beans barista friends counter
-   signature-latte iced-americano caramel-macchiato matcha-latte cold-brew choc-croissant
-   Until a file exists, a warm gradient placeholder is shown. */
-export const img = (n: string) => `/images/${n}.jpg`;
+/* Map photo names to real assets until the corresponding product and gallery
+   photographs are added to /public/images. */
+const PHOTO_FALLBACKS: Record<string, string> = {
+  hero: "cafe-culture-background.png",
+  interior: "cafe-interior.jpg",
+  cup: "latte-pour.jpg",
+  brew: "barista-latte-art.jpg",
+  visit: "cafe-counter.jpg",
+  "latte-art": "latte-pour.jpg",
+  machine: "espresso-machine.jpg",
+  seating: "cafe-interior.jpg",
+  croissants: "croissants.jpg",
+  beans: "coffee-beans.jpg",
+  barista: "barista-latte-art.jpg",
+  friends: "coffee-with-friends.jpg",
+  counter: "cafe-counter.jpg",
+  "signature-latte": "signature-latte.jpg",
+  "iced-americano": "iced-americano.jpg",
+  "caramel-macchiato": "caramel-macchiato.jpg",
+  "matcha-latte": "matcha-latte.jpg",
+  "cold-brew": "cold-brew.jpg",
+  "choc-croissant": "choc-croissant.jpg",
+};
+
+export const img = (n: string) => {
+  const file = PHOTO_FALLBACKS[n] ?? `${n}.jpg`;
+  return `/images/${file}`;
+};
 
 export const MENU = [
-  { name: "Signature Latte", desc: "Espresso, steamed milk, silky foam.", price: 3.5, cat: "Hot Coffee", img: "signature-latte" },
-  { name: "Iced Americano", desc: "Double espresso, cold water, ice.", price: 3, cat: "Cold Drinks", img: "iced-americano" },
-  { name: "Caramel Macchiato", desc: "Espresso, milk, caramel drizzle.", price: 4, cat: "Hot Coffee", img: "caramel-macchiato" },
-  { name: "Matcha Latte", desc: "Premium matcha, fresh milk.", price: 4.5, cat: "Tea", img: "matcha-latte" },
-  { name: "Cold Brew", desc: "Slow-steeped coffee, smooth finish.", price: 3.75, cat: "Cold Drinks", img: "cold-brew" },
-  { name: "Chocolate Croissant", desc: "Buttery pastry with rich chocolate.", price: 3.25, cat: "Bakery", img: "choc-croissant" },
+  { name: "Creamy Cold Brew", desc: "Slow-steeped coffee, fresh cream, ice.", price: 4.25, cat: "Cold Drinks", img: "cold-brew" },
+  { name: "Iced Americano", desc: "Bold espresso poured over ice.", price: 3.25, cat: "Cold Drinks", img: "iced-americano" },
+  { name: "Caramel Coffee", desc: "Espresso, milk, caramel, and crushed ice.", price: 4.5, cat: "Cold Drinks", img: "caramel-macchiato" },
+  { name: "Iced Matcha Latte", desc: "Ceremonial matcha, fresh milk, ice.", price: 4.75, cat: "Tea", img: "matcha-latte" },
+  { name: "Signature Latte", desc: "Double espresso, steamed milk, silky foam.", price: 3.75, cat: "Hot Coffee", img: "signature-latte" },
+  { name: "Chocolate Almond Croissant", desc: "Flaky pastry, chocolate, toasted almonds.", price: 4, cat: "Bakery", img: "choc-croissant" },
 ];
 
 export const REVIEWS = [

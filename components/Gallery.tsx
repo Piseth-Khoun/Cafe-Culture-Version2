@@ -3,10 +3,14 @@ import { Btn, Photo, Reveal, Split } from "./ui";
 import { CAFE, img } from "../lib/data";
 
 const SHOTS = [
-  ["latte-art", "Latte art close-up", "aspect-[3/4]"], ["machine", "Espresso machine", "aspect-square"],
-  ["seating", "Cozy café seating", "aspect-[4/5]"], ["croissants", "Fresh croissants", "aspect-[4/3]"],
-  ["beans", "Coffee beans", "aspect-[4/5]"], ["barista", "Barista preparing drinks", "aspect-[3/4]"],
-  ["friends", "Friends enjoying coffee", "aspect-square"], ["counter", "Beautiful café counter", "aspect-[4/3]"],
+  ["latte-art", "The pour makes the moment", "aspect-[3/4]"],
+  ["barista", "Made by hand", "aspect-square"],
+  ["seating", "A seat to slow down", "aspect-[4/5]"],
+  ["croissants", "Fresh from the oven", "aspect-[4/3]"],
+  ["beans", "Rich, roasted aroma", "aspect-[4/5]"],
+  ["machine", "Craft behind the cup", "aspect-[3/4]"],
+  ["friends", "Coffee brings us together", "aspect-square"],
+  ["counter", "A warm welcome awaits", "aspect-[4/3]"],
 ];
 
 export default function Gallery() {
